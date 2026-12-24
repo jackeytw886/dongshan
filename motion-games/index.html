@@ -1,50 +1,196 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D 體感遊戲 — 入口</title>
-    <script src="ui-icons.js"></script>
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% -10%, #12324a, #05070c 60%); color: #e2e8f0; font: 15px/1.6 system-ui, "Noto Sans TC", sans-serif; }
-        .wrap { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
-        h1 { margin: 0 0 4px; font-size: 26px; }
-        p.lead { margin: 0 0 26px; color: #94a3b8; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
-        a.card { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; text-decoration: none; color: inherit; background: rgba(13, 21, 34, .85); border: 1px solid #1e2d45; transition: transform .15s, border-color .15s; }
-        a.card:hover { transform: translateY(-2px); border-color: #22d3ee; }
-        a.card b { display: flex; align-items: center; gap: 8px; font-size: 16.5px; }
-        a.card b .ic { font-size: 22px; color: #22d3ee; }
-        a.card span { color: #94a3b8; font-size: 13.5px; }
-        a.card small { color: #64748b; font-size: 12px; }
-        h2 { margin: 34px 0 12px; font-size: 15px; color: #94a3b8; font-weight: 700; }
-        ul { margin: 0; padding-left: 20px; color: #94a3b8; font-size: 13.5px; }
-        code { color: #7dd3fc; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 與互動遊戲作品集</title>
+<meta name="description" content="Jackey 做過的 3D 遊戲、3D 燈光秀、互動裝置和學習遊戲，點圖片就能玩。">
+<meta property="og:title" content="3D 與互動遊戲作品集">
+<meta property="og:description" content="3D 遊戲、3D 燈光秀、互動裝置和學習遊戲，點圖片就能玩。">
+<meta property="og:image" content="https://jackeytw886.github.io/dongshan/motion-games/thumbs/hero-dragon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1a0b0d);--ink:light-dark(#231012,#fbeeea);--soft:light-dark(#6d5557,#cbb0ae);
+  --line:light-dark(#ead9d8,#43262a);--tile:light-dark(#fbeceb,#2a1417);
+  --red:#a5131c;--deep:#6b0a14;--gold:#ffcf3f;--link:light-dark(#a5131c,#ffb3a8);
+  --pad:max(16px,4vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--link)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+.in{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
+.hero .txt{padding:clamp(28px,5vw,72px) var(--pad);padding-right:clamp(20px,3vw,48px);display:grid;align-content:center;gap:18px;justify-items:start}
+.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:900;line-height:1.15}
+.hero p{font-size:17px;max-width:30em;color:#ffe9e4}
+.hero .pic{position:relative;display:block;min-height:clamp(230px,40vw,520px)}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .pic span{position:absolute;left:16px;bottom:16px;background:var(--deep);color:#fff;padding:6px 14px;border-radius:99px;font-size:14px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 22px;border-radius:99px;background:var(--gold);color:#3a0a0d;font-weight:700;text-decoration:none}
+.go:hover{background:#ffdd74}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px var(--pad)}
+.bar .in{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 520px}
+.tabs button,.cam{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;flex:none}
+.tabs button[aria-pressed=true],.cam[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.cam{display:inline-flex;gap:8px;align-items:center}
+#q{font:inherit;min-height:44px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--ink);flex:0 1 220px}
+
+main{padding:0 var(--pad) 64px}main.in{max-width:calc(1240px + 2*var(--pad))}
+section{padding-top:44px}
+section>h2{font-size:28px;font-weight:900}
+section>p{color:var(--soft);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:22px}
+article{display:flex;flex-direction:column;gap:10px}
+.shot{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--tile);color:var(--link)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+a.shot:hover img{transform:scale(1.04)}
+.shot .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:84px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.tags span{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+article h3{font-size:20px;font-weight:700}
+article h3 a{color:inherit;text-decoration:none}
+article h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+article .how{font-size:14.5px;color:var(--soft)}
+.act{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px}
+.act a{min-height:44px;display:inline-flex;align-items:center}
+.act a.play{gap:8px;font-weight:700;padding:0 20px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none}
+.act a.play:hover{background:var(--deep)}
+.note{font-size:14.5px;color:var(--soft);background:var(--tile);border-radius:10px;padding:8px 14px}
+.empty{padding:56px 0;text-align:center;color:var(--soft)}
+/* 件數除以 3 餘 1 時，第一件放大成一整列，避免最後落單 */
+@media(min-width:1001px){.lead article:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:36px}
+.lead article:first-child .shot{grid-row:1/-1}.lead article:first-child>:not(.shot){grid-column:2}.lead article:first-child h3{font-size:30px;font-weight:900;align-self:end}.lead article:first-child .act{align-self:start;margin-top:0}}
+[hidden]{display:none!important}
+
+.real{background:var(--deep);color:#fff;padding:48px var(--pad)}
+.real h2,.tools h2{font-size:28px;font-weight:900}
+.real p.l{color:#ffd9d2;margin-top:4px}
+.real ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}
+.real li{border-top:1px solid #a23c44;padding-top:12px}
+.real b{font-size:18px}.real time{float:right;color:#ffc9c0;font-size:14px;padding-top:3px}
+.real li p{color:#ffe3dd;font-size:15px;margin-top:2px}
+
+.tools{padding:48px var(--pad)}
+.tools .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin-top:18px}
+.tools .row a{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tools .row b{color:var(--link)}.tools .row a:hover b{text-decoration:underline;text-underline-offset:4px}
+.tools .row span{display:block;color:var(--soft);font-size:15px}
+.tools details{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+.tools summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.tools summary::after{content:"＋";margin-left:auto}.tools details[open] summary::after{content:"－"}
+.tools li{margin:4px 0;color:var(--soft);font-size:15px}
+footer{padding:20px var(--pad) 40px;color:var(--soft);font-size:14px}
+
+@media(max-width:1000px){.grid,.real ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  .hero{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;min-height:58vw}.hero .txt{padding-block:24px 30px}
+  .grid,.real ul,.tools .row{grid-template-columns:minmax(0,1fr)}
+  .bar{position:static}html{scroll-padding-top:12px}.tabs{flex-basis:100%;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}#q{flex:1 1 130px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
 </head>
 <body>
-    <div class="wrap">
-        <h1>3D 體感遊戲・雙螢幕展演</h1>
-        <p class="lead">兩款遊戲共用同一套鏡頭體感模組（MotionKit）與雙視窗模組（DualScreenKit）。相機需要在 https 或 localhost 開啟。</p>
-        <div class="grid">
-            <a class="card" href="3d-09-dragon-lion.html"><b><i data-ic="dragon"></i>07 舞龍舞獅感應遊戲</b><span>揮手帶動金龍、踏步讓瑞獅跳樁、頭上比愛心放愛心煙火。</span><small>左：3D 主舞台｜右：導覽與資訊</small></a>
-            <a class="card" href="3d-10-slow-jog.html"><b><i data-ic="run"></i>3D 超慢跑環保闖關</b><span>原地踏步前進、左右移動換跑道、跳躍摘星、出拳揮擊塑膠怪。</span><small>上：3D 主舞台｜下：資訊座艙</small></a>
-            <a class="card" href="motion-lab.html"><b><i data-ic="radar"></i>體感偵測測試台</b><span>切換五種偵測分級，即時看到每個動作是否被偵測到，也能錄製自訂姿勢。</span><small>現場架設前先在這裡試鏡頭位置與光線</small></a>
-            <a class="card" href="game-template.html"><b><i data-ic="gamepad"></i>新遊戲範本</b><span>已接好體感分級與雙視窗；複製後改「設定」那一段就能開始做新遊戲。</span><small>game-template.html</small></a>
-        </div>
-        <h2>雙視窗怎麼用</h2>
-        <ul>
-            <li>按工具列「彈出資訊視窗」→ 新視窗拖到另一個螢幕；原視窗自動變成全螢幕 3D 舞台。視窗位置會記住，下次開在同一個螢幕。</li>
-            <li>「送到副螢幕」（螢幕圖示）：Chrome / Edge 會詢問「視窗管理」權限，允許後自動放到第二個螢幕。</li>
-            <li>字體大小：工具列 <code>−</code> <code>+</code>（或 <code>Alt</code>+<code>=</code> / <code>Alt</code>+<code>-</code>），在舞台視窗按也能遙控副螢幕的字體。</li>
-            <li>版面：<code>Alt</code>+<code>1</code> 並排、<code>2</code> 浮動資訊、<code>3</code> 僅舞台、<code>4</code> 僅資訊；<code>Alt</code>+<code>F</code> 全螢幕。</li>
-        </ul>
-        <h2>文件</h2>
-        <ul>
-            <li><a href="docs/MOTION_KIT_SPEC.md" style="color:#7dd3fc">MOTION_KIT_SPEC.md</a>：偵測分級、全部動作與判斷方式、API、如何新增動作</li>
-            <li><a href="docs/DUAL_SCREEN_SPEC.md" style="color:#7dd3fc">DUAL_SCREEN_SPEC.md</a>：雙視窗版面、彈出、第二螢幕、字體、同步方式</li>
-        </ul>
-    </div>
+<header class="hero">
+  <div class="txt">
+    <h1>我做過的 3D 與互動遊戲</h1>
+    <p>我是 Jackey，做體感遊戲、燈會燈光和互動裝置。<span id="sum"></span>點圖片就能玩，不用安裝。</p>
+    <a class="go" href="#list">看全部作品</a>
+  </div>
+  <a class="pic" href="3d-09-dragon-lion.html"><img src="thumbs/hero-dragon.webp" alt="舞龍舞獅遊戲畫面：金龍在紅色舞台上飛舞，瑞獅站在梅花樁旁" width="1280" height="800"><span>舞龍舞獅，點我玩</span></a>
+</header>
+
+<nav class="bar" id="list" aria-label="篩選作品"><div class="in">
+  <div class="tabs" id="tabs"></div>
+  <button class="cam" id="cam" type="button" aria-pressed="false"><i data-ic="camera"></i>攝影機體感</button>
+  <input id="q" type="search" placeholder="找作品" aria-label="找作品" autocomplete="off">
+</div></nav>
+
+<main class="in" id="main"><noscript><p class="empty">這個清單需要開啟 JavaScript 才看得到。</p></noscript></main>
+
+<div class="real" id="real"><div class="in">
+  <h2>沒有線上版的作品</h2>
+  <p class="l">大多是實體裝置，要接踏板、感應器或燈具才能玩。</p>
+  <ul id="reallist"></ul>
+</div></div>
+
+<div class="tools"><div class="in">
+  <h2>想自己做一款</h2>
+  <div class="row">
+    <a href="motion-lab.html"><b>體感偵測測試台</b><span>先試鏡頭位置與光線，看每個動作有沒有被偵測到。</span></a>
+    <a href="game-template.html"><b>新遊戲範本</b><span>體感和雙螢幕都接好了，改設定就能開始做。</span></a>
+    <a href="https://jackeytw886.github.io/led/"><b>LED 燈板動畫編輯器</b><span>畫像素動畫，產生 Arduino 程式。</span></a>
+  </div>
+  <details>
+    <summary>舞龍舞獅、超慢跑怎麼分成兩個螢幕</summary>
+    <ul>
+      <li>按工具列「彈出資訊視窗」，把新視窗拖到另一個螢幕，原視窗會變成全螢幕 3D 舞台。</li>
+      <li>Chrome 或 Edge 可按「送到副螢幕」，允許「視窗管理」權限後會自動放過去。</li>
+      <li>字體大小按工具列的 － 和 ＋，在舞台視窗也能調另一個螢幕的字。</li>
+      <li>版面快速鍵：Alt+1 並排、Alt+2 浮動資訊、Alt+3 只看舞台、Alt+4 只看資訊、Alt+F 全螢幕。</li>
+      <li>給開發者：<a href="docs/MOTION_KIT_SPEC.md">體感模組說明</a>、<a href="docs/DUAL_SCREEN_SPEC.md">雙視窗模組說明</a>。</li>
+    </ul>
+  </details>
+</div></div>
+<footer><div class="in">攝影機畫面只在你的瀏覽器裡辨識，不會上傳。3D 作品用電腦的 Chrome 或 Edge 看最順。</div></footer>
+
+<script src="ui-icons.js"></script>
+<script src="works.js"></script>
+<script>
+{
+  const CATS = {
+    game3d: ['3D 遊戲', '有立體場景的遊戲，大多可以用身體玩。'],
+    show3d: ['燈光秀', '燈會燈組的燈光模擬，可以自己轉視角、開關燈。'],
+    play: ['互動裝置', '展場裝置的網頁版，用點的就能體驗玩法。'],
+    learn: ['學習遊戲', '上課用的數學與英文遊戲。']
+  };
+  const $ = s => document.getElementById(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const ic = n => `<i data-ic="${esc(n)}"></i>`;
+  const online = WORKS.filter(w => CATS[w.cat]);
+  const st = { cat: 'all', cam: false, q: '' };
+
+  const card = w => {
+    const pic = w.img ? `<img src="thumbs/${esc(w.img)}.webp" alt="${esc(w.name)}的畫面" width="800" height="500" loading="lazy">` : `<span class="ph">${ic(w.icon || 'gamepad')}</span>`;
+    const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
+    return `<article id="${esc(w.id)}">
+      ${w.url ? `<a class="shot" href="${esc(w.url)}"${ext(w.url)} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="shot">${pic}</div>`}
+      <h3>${w.url ? `<a href="${esc(w.url)}"${ext(w.url)}>${esc(w.name)}</a>` : esc(w.name)}</h3>
+      <div class="tags"><span>${esc(w.date)}</span>${w.is3d ? '<span>3D</span>' : ''}${w.cam ? `<span>${ic('camera')}攝影機體感</span>` : ''}</div>
+      <p>${esc(w.desc)}</p>
+      ${w.how ? `<p class="how">玩法：${esc(w.how)}</p>` : ''}
+      <div class="act">${w.url ? `<a class="play" href="${esc(w.url)}"${ext(w.url)} aria-label="打開${esc(w.name)}">${w.cat === 'show3d' ? '看燈光秀' : '開始玩'}</a>` : `<span class="note">${esc(w.note || '目前沒有線上版')}</span>`}${(w.more || []).map(m => `<a href="${esc(m[1])}"${ext(m[1])}>${esc(m[0])}</a>`).join('')}</div>
+    </article>`;
+  };
+  const hit = w => (!st.cam || w.cam) && (!st.q || [w.name, w.desc, w.how, w.note, w.date].join(' ').toLowerCase().includes(st.q));
+
+  function draw() {
+    const count = c => online.filter(w => (c === 'all' || w.cat === c) && hit(w)).length;
+    $('tabs').innerHTML = [['all', '全部'], ...Object.entries(CATS).map(([k, v]) => [k, v[0]])]
+      .map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="${st.cat === k}">${n} ${count(k)}</button>`).join('');
+    $('main').innerHTML = Object.entries(CATS).filter(([k]) => st.cat === 'all' || st.cat === k).map(([k, v]) => {
+      const list = online.filter(w => w.cat === k && hit(w));
+      return list.length ? `<section id="${k}"><h2>${v[0]}</h2><p>${v[1]}</p><div class="grid${list.length % 3 === 1 && list.length > 1 ? ' lead' : ''}">${list.map(card).join('')}</div></section>` : '';
+    }).join('') || '<p class="empty">找不到符合的作品，換個字或取消「攝影機體感」試試。</p>';
+    const real = WORKS.filter(w => w.cat === 'real' && hit(w));
+    $('real').hidden = st.cat !== 'all' || !real.length;
+    $('reallist').innerHTML = real.map(w => `<li><time>${esc(w.date)}</time><b>${esc(w.name)}</b><p>${esc(w.desc)}</p></li>`).join('');
+  }
+  $('sum').textContent = `這裡收了 ${WORKS.length} 件作品，${online.filter(w => w.url).length} 件可以線上玩。`;
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.c; draw(); $('tabs').querySelector(`[data-c="${st.cat}"]`).focus({ preventScroll: true }); };
+  $('cam').onclick = () => { st.cam = !st.cam; $('cam').setAttribute('aria-pressed', st.cam); draw(); };
+  $('q').oninput = () => { st.q = $('q').value.trim().toLowerCase(); draw(); };
+  draw();
+}
+</script>
 </body>
 </html>

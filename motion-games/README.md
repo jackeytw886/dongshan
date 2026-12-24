@@ -8,7 +8,10 @@
 
 | 檔案 | 內容 |
 | --- | --- |
-| `index.html` | 入口頁（四個連結＋雙視窗用法） |
+| `index.html` | **作品清單**：3D 遊戲、燈光秀、互動裝置、學習遊戲，可分類、搜尋、只看攝影機體感 |
+| `works.js` | 作品清單的資料；新增作品只改這裡 |
+| `thumbs/` | 清單縮圖（800×500 webp） |
+| `nutrition-runner/` | 營養衝衝跑，取自原倉庫 `dist/`（見 `SOURCE.md`） |
 | `3d-09-dragon-lion.html` | 07 舞龍舞獅感應遊戲（原 `3d__9_optimized.html`）：左 3D 舞台、右導覽資訊 |
 | `3d-10-slow-jog.html` | 3D 超慢跑環保闖關（原 `3d__10_optimized.html`）：上 3D 舞台、下資訊座艙 |
 | `motion-lab.html` | 體感偵測測試台：切換分級、即時看每個動作有沒有被偵測、錄製自訂姿勢 |
@@ -18,8 +21,17 @@
 | `ui-icons.js` | 極簡線條圖示（`<i data-ic="camera"></i>`） |
 | `docs/MOTION_KIT_SPEC.md` | 偵測分級、全部動作與判斷方式、API、如何新增動作、架設建議 |
 | `docs/DUAL_SCREEN_SPEC.md` | 版面、彈出／第二螢幕、字體、同步模型、接到新遊戲的步驟 |
+| `tests/gallery.js` | 作品清單檢查：資料、縮圖、所有連結、篩選、三種寬度的版面 |
 | `tests/motion-kit.test.js` | 動作辨識單元測試（Node，不需相機） |
 | `tests/smoke.js` | 瀏覽器煙霧測試（Playwright：載入、雙視窗同步、字體、浮動版面） |
+
+## 新增一款作品
+
+1. 縮圖存成 `thumbs/代號.webp`（800×500）。沒有縮圖可省略，改填 `icon`。
+2. 在 `works.js` 的 `WORKS` 加一筆，欄位說明在檔案開頭。
+3. 執行 `node motion-games/tests/gallery.js`，確認連結都打得開。
+
+本倉庫是公開的：私人倉庫的檔案、標案提案與個人資料不要放進清單。
 
 ## 本機執行與測試
 
@@ -27,6 +39,7 @@
 npx http-server . -p 8765 -c-1          # 在倉庫根目錄執行
 # 瀏覽器開 http://localhost:8765/motion-games/
 node motion-games/tests/motion-kit.test.js
+node motion-games/tests/gallery.js
 node motion-games/tests/smoke.js        # 需要 Playwright 與網路（CDN）
 ```
 

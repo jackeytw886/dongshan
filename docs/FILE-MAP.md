@@ -103,7 +103,10 @@ README.md、AGENTS.md、HANDOFF.md、PROJECT.json、CLAUDE.md、GEMINI.md、.git
 
 | 路徑 | 大小（bytes） | 類型 |
 | --- | ---: | --- |
-| [motion-games/index.html](../motion-games/index.html) | 4161 | html，入口頁 |
+| [motion-games/index.html](../motion-games/index.html) | 約 15,000 | html，作品清單頁 |
+| [motion-games/works.js](../motion-games/works.js) | 約 9,000 | js，作品清單資料 |
+| [motion-games/thumbs/](../motion-games/thumbs/) | 約 600 KB | 清單縮圖 |
+| [motion-games/nutrition-runner/](../motion-games/nutrition-runner/) | 約 130 KB | 營養衝衝跑（來源見 SOURCE.md） |
 | [motion-games/3d-09-dragon-lion.html](../motion-games/3d-09-dragon-lion.html) | 約 105,000 | html，舞龍舞獅遊戲 |
 | [motion-games/3d-10-slow-jog.html](../motion-games/3d-10-slow-jog.html) | 約 180,000 | html，超慢跑遊戲 |
 | [motion-games/motion-lab.html](../motion-games/motion-lab.html) | 約 15,600 | html，體感測試台 |
