@@ -103,9 +103,12 @@ README.md、AGENTS.md、HANDOFF.md、PROJECT.json、CLAUDE.md、GEMINI.md、.git
 
 | 路徑 | 大小（bytes） | 類型 |
 | --- | ---: | --- |
-| [motion-games/index.html](../motion-games/index.html) | 約 15,000 | html，作品清單頁 |
-| [motion-games/works.js](../motion-games/works.js) | 約 9,000 | js，作品清單資料 |
-| [motion-games/thumbs/](../motion-games/thumbs/) | 約 600 KB | 清單縮圖 |
+| [motion-games/index.html](../motion-games/index.html) | 約 12,000 | html，互動作品集首頁 |
+| [motion-games/gallery.js](../motion-games/gallery.js) | 約 15,000 | js，3D 展場、播放器、篩選 |
+| [motion-games/mini.html](../motion-games/mini.html) | 約 2,600 | html，試玩版外殼 |
+| [motion-games/mini.js](../motion-games/mini.js) | 約 44,000 | js，11 款試玩版 |
+| [motion-games/works.js](../motion-games/works.js) | 約 10,000 | js，作品清單資料 |
+| [motion-games/thumbs/](../motion-games/thumbs/) | 約 700 KB | 清單縮圖 |
 | [motion-games/nutrition-runner/](../motion-games/nutrition-runner/) | 約 130 KB | 營養衝衝跑（來源見 SOURCE.md） |
 | [motion-games/3d-09-dragon-lion.html](../motion-games/3d-09-dragon-lion.html) | 約 105,000 | html，舞龍舞獅遊戲 |
 | [motion-games/3d-10-slow-jog.html](../motion-games/3d-10-slow-jog.html) | 約 180,000 | html，超慢跑遊戲 |

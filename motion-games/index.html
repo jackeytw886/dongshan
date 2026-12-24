@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D 與互動遊戲作品集</title>
-<meta name="description" content="Jackey 做過的 3D 遊戲、3D 燈光秀、互動裝置和學習遊戲，點圖片就能玩。">
-<meta property="og:title" content="3D 與互動遊戲作品集">
-<meta property="og:description" content="3D 遊戲、3D 燈光秀、互動裝置和學習遊戲，點圖片就能玩。">
+<title>Jackey 互動作品集</title>
+<meta name="description" content="Jackey 做過的 3D 遊戲、3D 燈光秀、互動裝置和學習遊戲，直接在網頁上玩。">
+<meta property="og:title" content="Jackey 互動作品集">
+<meta property="og:description" content="3D 遊戲、3D 燈光秀、互動裝置和學習遊戲，直接在網頁上玩。">
 <meta property="og:image" content="https://jackeytw886.github.io/dongshan/motion-games/thumbs/hero-dragon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,13 +27,33 @@ h1,h2,h3{line-height:1.25;text-wrap:balance}
 .in{max-width:1240px;margin:0 auto}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 
-.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}
-.hero .txt{padding:clamp(28px,5vw,72px) var(--pad);padding-right:clamp(20px,3vw,48px);display:grid;align-content:center;gap:18px;justify-items:start}
-.hero h1{font-size:clamp(34px,4.4vw,54px);font-weight:900;line-height:1.15}
-.hero p{font-size:17px;max-width:30em;color:#ffe9e4}
-.hero .pic{position:relative;display:block;min-height:clamp(230px,40vw,520px)}
-.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .pic span{position:absolute;left:16px;bottom:16px;background:var(--deep);color:#fff;padding:6px 14px;border-radius:99px;font-size:14px}
+.hero{position:relative;height:min(82vh,720px);min-height:560px;overflow:hidden;background:#4a0812 url(thumbs/hero-dragon.webp) center/cover;color:#fff}
+.hero.on{background:#4a0812}
+#hall{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#hall:active{cursor:grabbing}
+.hero .txt{position:absolute;left:0;right:0;top:0;padding:clamp(20px,3.4vw,40px) var(--pad);pointer-events:none;text-align:center;text-shadow:0 2px 14px #2a040a}
+.hero h1{font-size:clamp(32px,4.6vw,56px);font-weight:900;line-height:1.15}
+.hero p{font-size:17px;color:#ffe9e4;margin-top:6px}
+.now{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,36px);padding:0 12px}
+.now>div{display:grid;justify-items:center;gap:8px;width:min(62vw,430px);text-align:center}
+.now b{font-size:clamp(20px,2.4vw,28px);font-weight:900;line-height:1.3;text-shadow:0 2px 12px #2a040a}
+.arr{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:#7d0d18;font:700 30px/1 system-ui;cursor:pointer;flex:none;padding:0 0 4px}
+.arr:hover{background:var(--gold)}
+.lit{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;color:#ffe9e4}
+.lit .ic{font-size:20px;color:var(--gold)}
+.lit button{font:inherit;color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 10px;cursor:pointer}
+.lit button:hover{color:var(--gold)}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1a0b0d;color:#fff}
+dialog[open]{display:flex;flex-direction:column}
+.pbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--deep);flex:none;flex-wrap:wrap}
+.pbar h2{font-size:19px;margin-right:auto}
+.pbar button,.pbar a{font:inherit;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px;border:1px solid #b2535c;background:none;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pbar button:hover,.pbar a:hover{background:var(--red)}
+.pbar #px{background:var(--gold);border-color:var(--gold);color:#3a0a0d;font-weight:700}
+.pinfo{padding:8px 16px;font-size:15px;color:#ffe3dd;background:#35090f;flex:none}
+.pbody{flex:1;min-height:0;position:relative;display:grid;place-items:center}
+.pbody iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1a0b0d}
+.pbody .out{display:grid;gap:16px;justify-items:center;text-align:center;padding:24px;max-width:34em}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 22px;border-radius:99px;background:var(--gold);color:#3a0a0d;font-weight:700;text-decoration:none}
 .go:hover{background:#ffdd74}
 
@@ -72,14 +92,7 @@ article .how{font-size:14.5px;color:var(--soft)}
 .lead article:first-child .shot{grid-row:1/-1}.lead article:first-child>:not(.shot){grid-column:2}.lead article:first-child h3{font-size:30px;font-weight:900;align-self:end}.lead article:first-child .act{align-self:start;margin-top:0}}
 [hidden]{display:none!important}
 
-.real{background:var(--deep);color:#fff;padding:48px var(--pad)}
-.real h2,.tools h2{font-size:28px;font-weight:900}
-.real p.l{color:#ffd9d2;margin-top:4px}
-.real ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}
-.real li{border-top:1px solid #a23c44;padding-top:12px}
-.real b{font-size:18px}.real time{float:right;color:#ffc9c0;font-size:14px;padding-top:3px}
-.real li p{color:#ffe3dd;font-size:15px;margin-top:2px}
-
+.tools h2{font-size:28px;font-weight:900}
 .tools{padding:48px var(--pad)}
 .tools .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin-top:18px}
 .tools .row a{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
@@ -91,22 +104,27 @@ article .how{font-size:14.5px;color:var(--soft)}
 .tools li{margin:4px 0;color:var(--soft);font-size:15px}
 footer{padding:20px var(--pad) 40px;color:var(--soft);font-size:14px}
 
-@media(max-width:1000px){.grid,.real ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
-  .hero{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1;min-height:58vw}.hero .txt{padding-block:24px 30px}
-  .grid,.real ul,.tools .row{grid-template-columns:minmax(0,1fr)}
+  .hero{height:600px}.pbar{gap:6px;padding:8px}.pbar h2{flex-basis:100%;font-size:17px}.pbar button,.pbar a{padding:0 12px}.pinfo{max-height:4.6em;overflow:auto}
+  .grid,.tools .row{grid-template-columns:minmax(0,1fr)}
   .bar{position:static}html{scroll-padding-top:12px}.tabs{flex-basis:100%;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}#q{flex:1 1 130px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero" id="hero">
+  <canvas id="hall" tabindex="0" role="group" aria-label="3D 展場，用左右方向鍵選作品，按 Enter 打開"></canvas>
   <div class="txt">
-    <h1>我做過的 3D 與互動遊戲</h1>
-    <p>我是 Jackey，做體感遊戲、燈會燈光和互動裝置。<span id="sum"></span>點圖片就能玩，不用安裝。</p>
-    <a class="go" href="#list">看全部作品</a>
+    <h1>Jackey 互動作品集</h1>
+    <p>3D 遊戲、燈光秀和互動裝置，<span id="sum"></span>全部都能直接玩。</p>
   </div>
-  <a class="pic" href="3d-09-dragon-lion.html"><img src="thumbs/hero-dragon.webp" alt="舞龍舞獅遊戲畫面：金龍在紅色舞台上飛舞，瑞獅站在梅花樁旁" width="1280" height="800"><span>舞龍舞獅，點我玩</span></a>
+  <div class="now">
+    <button class="arr" id="hp" type="button" aria-label="上一件">‹</button>
+    <div><b id="nowname" aria-live="polite"></b><a class="go" id="nowgo" href="#list">開始玩</a></div>
+    <button class="arr" id="hn" type="button" aria-label="下一件">›</button>
+  </div>
+  <div class="lit"><i data-ic="lantern"></i><span id="lit"></span><button type="button" id="rand">隨機玩一件</button></div>
 </header>
 
 <nav class="bar" id="list" aria-label="篩選作品"><div class="in">
@@ -116,12 +134,6 @@ footer{padding:20px var(--pad) 40px;color:var(--soft);font-size:14px}
 </div></nav>
 
 <main class="in" id="main"><noscript><p class="empty">這個清單需要開啟 JavaScript 才看得到。</p></noscript></main>
-
-<div class="real" id="real"><div class="in">
-  <h2>沒有線上版的作品</h2>
-  <p class="l">大多是實體裝置，要接踏板、感應器或燈具才能玩。</p>
-  <ul id="reallist"></ul>
-</div></div>
 
 <div class="tools"><div class="in">
   <h2>想自己做一款</h2>
@@ -143,54 +155,14 @@ footer{padding:20px var(--pad) 40px;color:var(--soft);font-size:14px}
 </div></div>
 <footer><div class="in">攝影機畫面只在你的瀏覽器裡辨識，不會上傳。3D 作品用電腦的 Chrome 或 Edge 看最順。</div></footer>
 
+<dialog id="player" aria-labelledby="pt">
+  <div class="pbar"><h2 id="pt"></h2><span id="pv"></span><button type="button" id="pp">上一件</button><button type="button" id="pn">下一件</button><button type="button" id="pf">全螢幕</button><a id="po" target="_blank" rel="noopener">另開分頁</a><button type="button" id="px">關閉</button></div>
+  <p class="pinfo" id="pi"></p>
+  <div class="pbody" id="pb"></div>
+</dialog>
+
 <script src="ui-icons.js"></script>
 <script src="works.js"></script>
-<script>
-{
-  const CATS = {
-    game3d: ['3D 遊戲', '有立體場景的遊戲，大多可以用身體玩。'],
-    show3d: ['燈光秀', '燈會燈組的燈光模擬，可以自己轉視角、開關燈。'],
-    play: ['互動裝置', '展場裝置的網頁版，用點的就能體驗玩法。'],
-    learn: ['學習遊戲', '上課用的數學與英文遊戲。']
-  };
-  const $ = s => document.getElementById(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  const ic = n => `<i data-ic="${esc(n)}"></i>`;
-  const online = WORKS.filter(w => CATS[w.cat]);
-  const st = { cat: 'all', cam: false, q: '' };
-
-  const card = w => {
-    const pic = w.img ? `<img src="thumbs/${esc(w.img)}.webp" alt="${esc(w.name)}的畫面" width="800" height="500" loading="lazy">` : `<span class="ph">${ic(w.icon || 'gamepad')}</span>`;
-    const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
-    return `<article id="${esc(w.id)}">
-      ${w.url ? `<a class="shot" href="${esc(w.url)}"${ext(w.url)} tabindex="-1" aria-hidden="true">${pic}</a>` : `<div class="shot">${pic}</div>`}
-      <h3>${w.url ? `<a href="${esc(w.url)}"${ext(w.url)}>${esc(w.name)}</a>` : esc(w.name)}</h3>
-      <div class="tags"><span>${esc(w.date)}</span>${w.is3d ? '<span>3D</span>' : ''}${w.cam ? `<span>${ic('camera')}攝影機體感</span>` : ''}</div>
-      <p>${esc(w.desc)}</p>
-      ${w.how ? `<p class="how">玩法：${esc(w.how)}</p>` : ''}
-      <div class="act">${w.url ? `<a class="play" href="${esc(w.url)}"${ext(w.url)} aria-label="打開${esc(w.name)}">${w.cat === 'show3d' ? '看燈光秀' : '開始玩'}</a>` : `<span class="note">${esc(w.note || '目前沒有線上版')}</span>`}${(w.more || []).map(m => `<a href="${esc(m[1])}"${ext(m[1])}>${esc(m[0])}</a>`).join('')}</div>
-    </article>`;
-  };
-  const hit = w => (!st.cam || w.cam) && (!st.q || [w.name, w.desc, w.how, w.note, w.date].join(' ').toLowerCase().includes(st.q));
-
-  function draw() {
-    const count = c => online.filter(w => (c === 'all' || w.cat === c) && hit(w)).length;
-    $('tabs').innerHTML = [['all', '全部'], ...Object.entries(CATS).map(([k, v]) => [k, v[0]])]
-      .map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="${st.cat === k}">${n} ${count(k)}</button>`).join('');
-    $('main').innerHTML = Object.entries(CATS).filter(([k]) => st.cat === 'all' || st.cat === k).map(([k, v]) => {
-      const list = online.filter(w => w.cat === k && hit(w));
-      return list.length ? `<section id="${k}"><h2>${v[0]}</h2><p>${v[1]}</p><div class="grid${list.length % 3 === 1 && list.length > 1 ? ' lead' : ''}">${list.map(card).join('')}</div></section>` : '';
-    }).join('') || '<p class="empty">找不到符合的作品，換個字或取消「攝影機體感」試試。</p>';
-    const real = WORKS.filter(w => w.cat === 'real' && hit(w));
-    $('real').hidden = st.cat !== 'all' || !real.length;
-    $('reallist').innerHTML = real.map(w => `<li><time>${esc(w.date)}</time><b>${esc(w.name)}</b><p>${esc(w.desc)}</p></li>`).join('');
-  }
-  $('sum').textContent = `這裡收了 ${WORKS.length} 件作品，${online.filter(w => w.url).length} 件可以線上玩。`;
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.c; draw(); $('tabs').querySelector(`[data-c="${st.cat}"]`).focus({ preventScroll: true }); };
-  $('cam').onclick = () => { st.cam = !st.cam; $('cam').setAttribute('aria-pressed', st.cam); draw(); };
-  $('q').oninput = () => { st.q = $('q').value.trim().toLowerCase(); draw(); };
-  draw();
-}
-</script>
+<script src="gallery.js"></script>
 </body>
 </html>

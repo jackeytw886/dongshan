@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>試玩版</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a0b0d;color:#fff;font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column}
+#hud{display:flex;gap:18px;align-items:center;padding:8px 16px;background:#6b0a14;min-height:48px;flex:none}
+#hud b{font-size:18px}#hud span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;color:#ffcf3f}
+#wrap{flex:1;min-height:0;position:relative;display:grid;place-items:center}
+canvas{display:block;touch-action:none}
+#pads{display:flex;justify-content:center;gap:8px;padding:10px;flex:none;flex-wrap:wrap}
+#pads:empty{display:none}
+#pads button{font:inherit;font-weight:700;min-width:58px;min-height:56px;flex:1 1 58px;max-width:190px;border:0;border-radius:14px;color:#fff;background:var(--c,#a5131c);cursor:pointer;touch-action:none;line-height:1.2;padding:4px 6px}
+#pads button.on{filter:brightness(1.5)}
+#pads small{display:block;font-weight:400;opacity:.85;font-size:13px}
+#ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;background:rgba(26,11,13,.84);padding:20px;z-index:3}
+#ov[hidden]{display:none}
+#ov h1{margin:0;font-size:clamp(24px,5vw,38px);line-height:1.2}#ov p{margin:0;max-width:32em;color:#ffe3dd}#ov small{color:#d9b4ae;max-width:34em}
+.go{font:inherit;font-weight:700;border:0;border-radius:99px;background:#ffcf3f;color:#3a0a0d;min-height:48px;padding:8px 28px;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cam{position:absolute;right:12px;bottom:12px;width:min(30%,260px);border-radius:10px;overflow:hidden;background:#000;z-index:2}
+#cam video{display:block;width:100%;transform:scaleX(-1)}#cam canvas{position:absolute;inset:0;width:100%;height:100%}#cam[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="hud"><b id="name"></b><span id="score" aria-live="off"></span></div>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas><div id="cam" hidden><video id="vid" playsinline muted></video><canvas id="camc"></canvas></div>
+<div id="ov"><h1 id="ot"></h1><p id="op"></p><button class="go" id="go" type="button">開始</button><small id="on"></small></div></div>
+<div id="pads"></div>
+<script src="mini.js"></script>
+</body>
+</html>

@@ -8,7 +8,8 @@
 
 | 檔案 | 內容 |
 | --- | --- |
-| `index.html` | **作品清單**：3D 遊戲、燈光秀、互動裝置、學習遊戲，可分類、搜尋、只看攝影機體感 |
+| `index.html`、`gallery.js` | **互動作品集**：3D 展場、頁內播放器、點燈紀錄；可分類、搜尋、只看攝影機體感 |
+| `mini.html`、`mini.js` | 11 款網頁試玩版（`mini.html?g=代號`），重新寫的簡化版，不是原始程式 |
 | `works.js` | 作品清單的資料；新增作品只改這裡 |
 | `thumbs/` | 清單縮圖（800×500 webp） |
 | `nutrition-runner/` | 營養衝衝跑，取自原倉庫 `dist/`（見 `SOURCE.md`） |
@@ -21,7 +22,8 @@
 | `ui-icons.js` | 極簡線條圖示（`<i data-ic="camera"></i>`） |
 | `docs/MOTION_KIT_SPEC.md` | 偵測分級、全部動作與判斷方式、API、如何新增動作、架設建議 |
 | `docs/DUAL_SCREEN_SPEC.md` | 版面、彈出／第二螢幕、字體、同步模型、接到新遊戲的步驟 |
-| `tests/gallery.js` | 作品清單檢查：資料、縮圖、所有連結、篩選、三種寬度的版面 |
+| `tests/gallery.js` | 作品集檢查：資料、縮圖、所有連結、篩選、版面、3D 展場、播放器逐件打開 |
+| `tests/mini.js` | 11 款試玩版：能開始、有進展、能結束與重玩、手機放得下 |
 | `tests/motion-kit.test.js` | 動作辨識單元測試（Node，不需相機） |
 | `tests/smoke.js` | 瀏覽器煙霧測試（Playwright：載入、雙視窗同步、字體、浮動版面） |
 
@@ -30,6 +32,8 @@
 1. 縮圖存成 `thumbs/代號.webp`（800×500）。沒有縮圖可省略，改填 `icon`。
 2. 在 `works.js` 的 `WORKS` 加一筆，欄位說明在檔案開頭。
 3. 執行 `node motion-games/tests/gallery.js`，確認連結都打得開。
+
+對方網站不允許嵌入時加 `embed: false`；自己寫的試玩版加 `demo: true`。
 
 本倉庫是公開的：私人倉庫的檔案、標案提案與個人資料不要放進清單。
 
@@ -40,6 +44,7 @@ npx http-server . -p 8765 -c-1          # 在倉庫根目錄執行
 # 瀏覽器開 http://localhost:8765/motion-games/
 node motion-games/tests/motion-kit.test.js
 node motion-games/tests/gallery.js
+node motion-games/tests/mini.js
 node motion-games/tests/smoke.js        # 需要 Playwright 與網路（CDN）
 ```
 

@@ -1,9 +1,11 @@
 /* 作品清單資料。新增一款作品＝在 WORKS 加一筆，index.html 會自動長出卡片。
  * id     英文代號（不重複）
- * cat    game3d 3D 遊戲｜show3d 3D 燈光秀｜play 互動裝置（網頁模擬）｜learn 學習遊戲｜real 現場實體裝置
+ * cat    game3d 3D 遊戲｜show3d 3D 燈光秀｜play 互動裝置（網頁模擬）｜learn 學習遊戲｜real 實體裝置（放網頁試玩版）
  * name   名稱          date  年/月（作品或專案建立的月份）
  * desc   一兩句介紹    how   怎麼玩
- * url    打開的網址；沒有就不出現按鈕，卡片會顯示 note 的說明
+ * url    打開的網址。會嵌在頁面裡的播放器玩
+ * embed  false＝對方網站不允許嵌入，改用另開分頁
+ * demo   true＝重新寫的網頁試玩版（mini.html），不是原始程式
  * img    thumbs/ 裡的縮圖檔名（800×500 webp）；沒有就用 icon（ui-icons.js 的圖示名稱）
  * cam    true＝可用攝影機體感玩        is3d  true＝有 3D 立體畫面
  * more   [[文字, 網址], …] 其他版本 */
@@ -23,10 +25,10 @@
       more: [['8×8 燈板版', P + 'basketball-eco-gamev2/'], ['第一版環保投籃機', P + 'basketball-eco-game/']] },
     { id: 'moon-run', cat: 'game3d', name: '雲羊逐月：奔跑逐月', date: '2026/10', is3d: true, cam: true, img: 'sheep',
       desc: '1 到 3 人在鏡頭前原地跑步，跑得越快，羊年燈組就一階一階亮上去，先追到明月的人獲勝。', how: '進去後按右上角「奔跑逐月」；沒有攝影機可用鍵盤交替按', url: P + '2026sheep/' },
-    { id: 'gold-ingot', cat: 'game3d', name: '三羊開泰接元寶', date: '2026/10', is3d: true, icon: 'lantern',
-      desc: '2027 羊年的 3D 接元寶小遊戲。', note: '遊戲檔整理中，目前還不能線上玩' },
-    { id: 'rabbit-race', cat: 'game3d', name: '兔子跑跑', date: '2026/10', is3d: true, icon: 'paw',
-      desc: '雙人腳踏賽跑：左右腳交替踩是跑，雙腳一起踩是跳，撞到障礙會頭暈。', note: '製作中，要接腳踏開關才能玩' },
+    { id: 'gold-ingot', cat: 'game3d', name: '三羊開泰接元寶', date: '2026/10', is3d: true, demo: true, img: 'gold-ingot',
+      desc: '2027 羊年的 3D 接元寶小遊戲。移動小羊接住元寶和紅包，避開鞭炮。', how: '左右方向鍵，或用手指拖曳', url: 'mini.html?g=gold-ingot' },
+    { id: 'rabbit-race', cat: 'game3d', name: '兔子跑跑', date: '2026/10', is3d: true, demo: true, img: 'rabbit-race',
+      desc: '雙人腳踏賽跑：左右腳交替踩是跑，雙腳一起踩是跳，撞到障礙會頭暈。', how: '1P 按 A S，2P 按 K L，兩鍵一起按是跳', url: 'mini.html?g=rabbit-race' },
 
     /* ── 3D 燈光秀 ── */
     { id: 'leopard-cat', cat: 'show3d', name: '石虎明月燈組', date: '2026/10', is3d: true, img: 'tiger2',
@@ -54,20 +56,20 @@
 
     /* ── 學習遊戲 ── */
     { id: 'parkour-math', cat: 'learn', name: '跑酷數學實驗室', date: '2026/11', icon: 'run',
-      desc: '九個動手實驗，從座標、拋物線玩到機率，最後寫出自己的 Scratch 跑酷遊戲。', how: '直接在頁面上調數字，看角色怎麼跳', url: A + '9juM79u9xxezBVqnaeY5Bg' },
+      desc: '九個動手實驗，從座標、拋物線玩到機率，最後寫出自己的 Scratch 跑酷遊戲。', how: '直接在頁面上調數字，看角色怎麼跳', embed: false, url: A + '9juM79u9xxezBVqnaeY5Bg' },
     { id: 'hen-judge', cat: 'learn', name: '母雞叫聲判斷王', date: '2026/09', icon: 'music',
-      desc: '五隻母雞代表五個英文母音，看單字、聽發音，判斷牠現在是哪一種叫聲。', how: '聽單字後選答案，答錯會少一顆蛋', url: A + 'MvTnvPG3aXYwxsTakV45X1' },
+      desc: '五隻母雞代表五個英文母音，看單字、聽發音，判斷牠現在是哪一種叫聲。', how: '聽單字後選答案，答錯會少一顆蛋', embed: false, url: A + 'MvTnvPG3aXYwxsTakV45X1' },
 
-    /* ── 現場實體裝置（沒有線上版） ── */
-    { id: 'rocking-horse', cat: 'real', name: '搖搖木馬大賽', date: '2026/02', desc: '搖得越快，LED 賽道上的光點跑得越遠。' },
-    { id: 'boxing', cat: 'real', name: '雙人拳擊競賽', date: '2026/07', desc: '藍隊對橘隊，跟著畫面踩踏板出左右拳。' },
-    { id: 'pedal-runner', cat: 'real', name: '腳踩競速', date: '2026/07', desc: '1 到 4 人左右交替踩踏板，踩越快跑越快。' },
-    { id: 'jungle-pedal', cat: 'real', name: '雙踏板節奏賽跑', date: '2026/09', desc: '叢林主題，跟著節奏踩踏板往前衝。' },
-    { id: 'puzzle16', cat: 'real', name: '4×4 電子拼圖', date: '2026/09', desc: '每塊拼圖都有身分，放對位置就亮燈、發出聲音。' },
-    { id: 'relic-player', cat: 'real', name: '文物感應播放機', date: '2026/05', desc: '拿文物卡片刷一下，螢幕就播出它的影片。' },
-    { id: 'touch-music', cat: 'real', name: '觸控音效樂器', date: '2026/08', desc: '12 個觸控點，摸一下就有音階、音景或煙火聲。' },
-    { id: 'moving-lights', cat: 'real', name: '腳踏搖頭燈', date: '2026/09', desc: '8 個踏板指揮 12 台舞台燈，有合作、記憶和對戰玩法。' },
-    { id: 'webcam-mini', cat: 'real', name: '攝影機體感小遊戲', date: '2026/10', desc: '拍手、跳躍、頭上比愛心，用一台網路攝影機就能玩。' }
+    /* ── 實體裝置（網頁試玩版） ── */
+    { id: 'rocking-horse', cat: 'real', name: '搖搖木馬大賽', date: '2026/02', desc: '搖得越快，LED 賽道上的光點跑得越遠。', demo: true, img: 'rocking-horse', how: '左右方向鍵交替按，代替搖木馬', url: 'mini.html?g=rocking-horse' },
+    { id: 'boxing', cat: 'real', name: '雙人拳擊競賽', date: '2026/07', desc: '藍隊對橘隊，跟著畫面踩踏板出左右拳。', demo: true, img: 'boxing', how: '藍隊按 A D，橘隊按左右方向鍵', url: 'mini.html?g=boxing' },
+    { id: 'pedal-runner', cat: 'real', name: '腳踩競速', date: '2026/07', desc: '1 到 4 人左右交替踩踏板，踩越快跑越快。', demo: true, img: 'pedal-runner', how: '左右腳交替按，最多 4 人同時玩', url: 'mini.html?g=pedal-runner' },
+    { id: 'jungle-pedal', cat: 'real', name: '雙踏板節奏賽跑', date: '2026/09', desc: '叢林主題，跟著節奏踩踏板往前衝。', demo: true, img: 'jungle-pedal', how: '葉子落到鼓上時按 F 或 J', url: 'mini.html?g=jungle-pedal' },
+    { id: 'puzzle16', cat: 'real', name: '4×4 電子拼圖', date: '2026/09', desc: '每塊拼圖都有身分，放對位置就亮燈、發出聲音。', demo: true, img: 'puzzle16', how: '點兩塊拼圖互換位置', url: 'mini.html?g=puzzle16' },
+    { id: 'relic-player', cat: 'real', name: '文物感應播放機', date: '2026/05', desc: '拿文物卡片刷一下，螢幕就播出它的影片。', demo: true, img: 'relic-player', how: '把文物卡片拖到感應區', url: 'mini.html?g=relic-player' },
+    { id: 'touch-music', cat: 'real', name: '觸控音效樂器', date: '2026/08', desc: '12 個觸控點，摸一下就有音階、音景或煙火聲。', demo: true, img: 'touch-music', how: '點或滑過圓點，可換三種聲音', url: 'mini.html?g=touch-music' },
+    { id: 'moving-lights', cat: 'real', name: '腳踏搖頭燈', date: '2026/09', desc: '8 個踏板指揮 12 台舞台燈，有合作、記憶和對戰玩法。', demo: true, img: 'moving-lights', how: '按 1 到 8 踩踏板，可切換記憶模式', url: 'mini.html?g=moving-lights' },
+    { id: 'webcam-mini', cat: 'real', name: '攝影機體感小遊戲', date: '2026/10', desc: '拍手、跳躍、頭上比愛心，用一台網路攝影機就能玩。', demo: true, img: 'webcam-mini', cam: true, how: '打開攝影機用身體玩，或按按鈕', url: 'mini.html?g=webcam-mini' }
   ];
   root.WORKS = WORKS;
   if (typeof module !== 'undefined' && module.exports) module.exports = WORKS;
